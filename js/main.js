@@ -15,7 +15,11 @@ if($('contact-form')) $('contact-form').onsubmit=e=>{e.preventDefault();if(!prof
 const navLinks = [...document.querySelectorAll('#navlinks a')];
 const sections = [...document.querySelectorAll('main section')];
 function headerSize(){document.documentElement.style.setProperty('--header-height',document.querySelector('header').offsetHeight+'px')}
-function activeSection(){let current=sections[0];const offset=document.querySelector('header').offsetHeight+45;for(const section of sections){if(section.getBoundingClientRect().top<=offset)current=section;}if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)current=sections.at(-1);navLinks.forEach(a=>{if(a.hash==='#'+current.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});$('back-top').hidden=scrollY<350;}
+function activeSection(){let current=sections[0];const offset=document.querySelector('header').offsetHeight+45;for(const section of sections){if(section.getBoundingClientRect().top<=offset)current=section;}if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)current=sections.at(-1);navLinks.forEach(a=>{if(a.hash==='#'+current.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});const backTop = $('back-top');
+
+if (backTop) {
+    backTop.hidden = scrollY < 350;
+}}
 navLinks.forEach(a=>a.addEventListener('click',()=>{$('navlinks').classList.remove('open');menu.setAttribute('aria-expanded','false');headerSize()}));
 palette.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>palette.close()));
 $('quick-search').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();palette.querySelector('a:not([hidden])')?.click()}});
